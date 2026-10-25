@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "name": "Arc Desk Lamp",
+    "category": "Electronics",
+    "price": 68,
+    "originalPrice": 84,
+    "rating": 4.8,
+    "imageUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 2,
+    "name": "Cloud Knit Sweater",
+    "category": "Clothing",
+    "price": 74,
+    "originalPrice": 96,
+    "rating": 4.9,
+    "imageUrl": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 3,
+    "name": "Everyday Canvas Sneaker",
+    "category": "Footwear",
+    "price": 59,
+    "originalPrice": 72,
+    "rating": 4.7,
+    "imageUrl": "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 4,
+    "name": "The Art of Less",
+    "category": "Books",
+    "price": 24,
+    "originalPrice": 30,
+    "rating": 4.6,
+    "imageUrl": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 5,
+    "name": "Moss Ceramic Mug",
+    "category": "Home",
+    "price": 22,
+    "originalPrice": 28,
+    "rating": 4.8,
+    "imageUrl": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 6,
+    "name": "Pocket Bluetooth Speaker",
+    "category": "Electronics",
+    "price": 45,
+    "originalPrice": 58,
+    "rating": 4.5,
+    "imageUrl": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 7,
+    "name": "Ribbed Lounge Trousers",
+    "category": "Clothing",
+    "price": 62,
+    "originalPrice": 79,
+    "rating": 4.7,
+    "imageUrl": "https://images.unsplash.com/photo-1506629905607-d9a0c739c9bc?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 8,
+    "name": "Cedar Trail Boots",
+    "category": "Footwear",
+    "price": 88,
+    "originalPrice": 110,
+    "rating": 4.9,
+    "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 9,
+    "name": "Notes for Slow Days",
+    "category": "Books",
+    "price": 18,
+    "originalPrice": 23,
+    "rating": 4.8,
+    "imageUrl": "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 10,
+    "name": "Soft Focus Headphones",
+    "category": "Electronics",
+    "price": 96,
+    "originalPrice": 125,
+    "rating": 4.6,
+    "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 11,
+    "name": "Organic Cotton Cap",
+    "category": "Clothing",
+    "price": 28,
+    "originalPrice": 36,
+    "rating": 4.5,
+    "imageUrl": "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 12,
+    "name": "A Year of Lists",
+    "category": "Books",
+    "price": 21,
+    "originalPrice": 27,
+    "rating": 4.7,
+    "imageUrl": "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=85"
+  }
+]

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopNest - thoughtful finds for everyday life.">
+    <title>ShopNest | Thoughtful finds</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="ShopNest home">
+            <span class="brand-mark">S</span>
+            <span>shopnest</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary navigation">
+            <a href="#shop">Shop</a>
+            <a href="#about">Our story</a>
+        </nav>
+        <button class="cart-trigger" id="cart-trigger" type="button" aria-controls="cart-drawer" aria-expanded="false">
+            <span>Bag</span>
+            <span class="cart-count" id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">The everyday edit</p>
+                <h1 id="hero-title">Small things.<br><em>Good energy.</em></h1>
+                <p class="hero-description">Useful objects, considered clothing, and little upgrades that make ordinary
+                    days feel more like yours.</p>
+                <a class="hero-link" href="#shop">Explore the collection <span aria-hidden="true">&#8594;</span></a>
+            </div>
+            <div class="hero-art" aria-label="A bright still life of a notebook and headphones" role="img">
+                <div class="art-sun"></div>
+                <div class="art-card art-card-back"></div>
+                <div class="art-card art-card-front">
+                    <span>make<br>space</span>
+                </div>
+                <div class="art-orbit"></div>
+                <div class="art-caption">OBJECTS<br>WITH INTENT</div>
+            </div>
+        </section>
+
+        <section class="shop-section" id="shop" aria-labelledby="shop-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Curated for you</p>
+                    <h2 id="shop-title">Find your next favorite.</h2>
+                </div>
+                <div class="search-wrap">
+                    <label for="search-input" class="sr-only">Search products</label>
+                    <span class="search-icon" aria-hidden="true">&#8981;</span>
+                    <input id="search-input" type="search" placeholder="Search the collection..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="category-bar" id="category-filters" aria-label="Filter products by category">
+                <button class="filter-button active" type="button" data-category="All">All pieces</button>
+                <button class="filter-button" type="button" data-category="Electronics">Electronics</button>
+                <button class="filter-button" type="button" data-category="Clothing">Clothing</button>
+                <button class="filter-button" type="button" data-category="Footwear">Footwear</button>
+                <button class="filter-button" type="button" data-category="Books">Books</button>
+            </div>
+
+            <div class="catalog-meta">
+                <p id="results-label">Showing the collection</p>
+                <p class="catalog-sort">Fresh picks <span aria-hidden="true">&#8595;</span></p>
+            </div>
+            <div class="product-grid" id="product-grid" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon">&#10038;</span>
+                <h3>Nothing here yet.</h3>
+                <p>Try another search or browse all pieces.</p>
+                <button class="text-button" id="clear-filters" type="button">Clear filters <span
+                        aria-hidden="true">&#8594;</span></button>
+            </div>
+            <div class="loading-state" id="loading-state">Gathering the good stuff...</div>
+        </section>
+
+        <section class="story-strip" id="about">
+            <p class="eyebrow">Why ShopNest</p>
+            <p class="story-line">Less noise. More <span>meaningful</span> things.</p>
+            <p class="story-note">We look for the objects that earn their place in your day.</p>
+        </section>
+    </main>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+        <div class="drawer-header">
+            <div>
+                <p class="eyebrow">Your selection</p>
+                <h2 id="cart-title">Shopping bag</h2>
+            </div>
+            <button class="icon-button" id="close-cart" type="button" aria-label="Close shopping bag">&#10005;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="empty-cart" id="empty-cart">
+            <p>Your bag is waiting for something good.</p>
+            <button class="text-button" id="continue-shopping" type="button">Keep browsing <span
+                    aria-hidden="true">&#8594;</span></button>
+        </div>
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+            <button class="checkout-button" type="button" id="checkout-button">Checkout <span
+                    aria-hidden="true">&#8594;</span></button>
+            <p class="secure-note">Taxes and shipping calculated at checkout.</p>
+        </div>
+    </aside>
+</body>
+
+</html>

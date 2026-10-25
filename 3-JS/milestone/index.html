@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speak & Do</title>
+    <style>
+        :root {
+            --ink: #17221f;
+            --muted: #68736e;
+            --paper: #f6f3eb;
+            --panel: #fffdf8;
+            --line: #e5e0d5;
+            --green: #1d6b54;
+            --green-dark: #124837;
+            --coral: #e8785f;
+            --shadow: 0 22px 60px rgba(38, 49, 43, .12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0 0 auto;
+            height: 11px;
+            background: var(--coral);
+            z-index: 2;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 70px 0 60px;
+        }
+
+        .topbar,
+        .hero,
+        .composer,
+        .toolbar {
+            animation: rise .55s ease both;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .date {
+            color: var(--muted);
+            font: 600 .72rem/1.2 Arial, sans-serif;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            margin: 76px 0 42px;
+            animation-delay: .08s;
+        }
+
+        .eyebrow {
+            color: var(--coral);
+            font: 700 .75rem/1 Arial, sans-serif;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 740px;
+            margin: 15px 0 12px;
+            font-size: clamp(3.4rem, 8vw, 7.4rem);
+            line-height: .88;
+            letter-spacing: -.06em;
+            font-weight: 500;
+        }
+
+        .hero p {
+            max-width: 470px;
+            margin: 0;
+            color: var(--muted);
+            font: 1.05rem/1.55 Arial, sans-serif;
+        }
+
+        .composer {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            padding: 10px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            animation-delay: .16s;
+        }
+
+        .input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            padding: 0 17px;
+        }
+
+        .input-wrap span {
+            color: var(--coral);
+            font: bold 1.4rem Arial, sans-serif;
+        }
+
+        #taskInput {
+            width: 100%;
+            min-width: 0;
+            padding: 15px 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            font-size: 1.15rem;
+        }
+
+        #taskInput::placeholder {
+            color: #a0a59e;
+        }
+
+        .add-btn,
+        .speak-btn {
+            border: 0;
+            transition: transform .2s, background .2s;
+        }
+
+        .add-btn {
+            padding: 0 27px;
+            background: var(--green);
+            color: white;
+            font: 700 .9rem Arial, sans-serif;
+            letter-spacing: .04em;
+        }
+
+        .add-btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .speak-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: #f9f6ee;
+            color: var(--green);
+            font-size: 1.15rem;
+        }
+
+        .speak-btn:hover {
+            background: #e9f0e9;
+            transform: scale(1.05);
+        }
+
+        .speak-btn.listening {
+            background: var(--coral);
+            color: white;
+            animation: pulse 1.2s infinite;
+        }
+
+        .status {
+            min-height: 22px;
+            margin: 12px 0 0;
+            color: var(--coral);
+            font: .78rem Arial, sans-serif;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 22px 0 15px;
+            animation-delay: .23s;
+        }
+
+        .filters {
+            display: flex;
+            gap: 7px;
+        }
+
+        .filter {
+            padding: 8px 13px;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font: 700 .73rem Arial, sans-serif;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .filter.active {
+            background: var(--green);
+            color: white;
+        }
+
+        .count {
+            color: var(--muted);
+            font: .76rem Arial, sans-serif;
+        }
+
+        #taskList {
+            display: grid;
+            gap: 10px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-height: 68px;
+            padding: 12px 16px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--line);
+            animation: rise .3s ease both;
+        }
+
+        .task-check {
+            width: 21px;
+            height: 21px;
+            flex: 0 0 21px;
+            margin: 0;
+            accent-color: var(--green);
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 1.08rem;
+            line-height: 1.35;
+        }
+
+        .task.completed .task-text {
+            color: #9aa09a;
+            text-decoration: line-through;
+        }
+
+        .delete-btn {
+            border: 0;
+            background: transparent;
+            color: #a7aaa2;
+            font-size: 1.15rem;
+            opacity: 0;
+            transition: opacity .2s, color .2s;
+        }
+
+        .task:hover .delete-btn,
+        .delete-btn:focus {
+            opacity: 1;
+        }
+
+        .delete-btn:hover {
+            color: var(--coral);
+        }
+
+        .empty {
+            padding: 46px 20px;
+            border: 1px dashed #d6d0c4;
+            color: var(--muted);
+            text-align: center;
+            font: .95rem Arial, sans-serif;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 0 9px rgba(232, 120, 95, .16);
+            }
+        }
+
+        @media (max-width: 620px) {
+            .app {
+                width: min(100% - 26px, 560px);
+                padding-top: 48px;
+            }
+
+            .hero {
+                margin: 58px 0 30px;
+            }
+
+            h1 {
+                font-size: clamp(3.6rem, 18vw, 5.8rem);
+            }
+
+            .composer {
+                grid-template-columns: 1fr;
+            }
+
+            .add-btn {
+                min-height: 50px;
+            }
+
+            .toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .delete-btn {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <header class="topbar">
+            <div class="brand">Speak & Do</div>
+            <div class="date" id="today"></div>
+        </header>
+
+        <section class="hero">
+            <div class="eyebrow">A clearer day starts here</div>
+            <h1>Say it.<br>Then do it.</h1>
+            <p>Capture the next thing on your mind by typing it or speaking it aloud.</p>
+        </section>
+
+        <form class="composer" id="taskForm">
+            <div class="input-wrap">
+                <span>+</span>
+                <input id="taskInput" type="text" placeholder="What needs doing?" autocomplete="off"
+                    aria-label="New task">
+                <button class="speak-btn" id="speakButton" type="button" aria-label="Speak a task"
+                    title="Speak a task">&#127908;</button>
+            </div>
+            <button class="add-btn" type="submit">Add task</button>
+        </form>
+        <p class="status" id="status" aria-live="polite"></p>
+
+        <section class="toolbar" aria-label="Task filters">
+            <div class="filters">
+                <button class="filter active" data-filter="all" type="button">All</button>
+                <button class="filter" data-filter="active" type="button">Open</button>
+                <button class="filter" data-filter="completed" type="button">Done</button>
+            </div>
+            <div class="count" id="count"></div>
+        </section>
+        <section id="taskList" aria-live="polite"></section>
+    </main>
+
+    <script>
+        const input = document.querySelector('#taskInput');
+        const form = document.querySelector('#taskForm');
+        const list = document.querySelector('#taskList');
+        const count = document.querySelector('#count');
+        const status = document.querySelector('#status');
+        const speakButton = document.querySelector('#speakButton');
+        const storageKey = 'speak-and-do-tasks';
+        let filter = 'all';
+        let tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+        document.querySelector('#today').textContent = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'short', day: 'numeric' }).format(new Date());
+
+        function save() { localStorage.setItem(storageKey, JSON.stringify(tasks)); }
+
+        function render() {
+            const visible = tasks.filter(task => filter === 'all' || (filter === 'active' ? !task.done : task.done));
+            list.innerHTML = visible.length ? visible.map(task => `
+				<article class="task ${task.done ? 'completed' : ''}" data-id="${task.id}">
+					<input class="task-check" type="checkbox" ${task.done ? 'checked' : ''} aria-label="Mark ${escapeHtml(task.text)} as complete">
+					<span class="task-text">${escapeHtml(task.text)}</span>
+					<button class="delete-btn" type="button" aria-label="Delete ${escapeHtml(task.text)}">&times;</button>
+				</article>`).join('') : '<div class="empty">Nothing here yet. Add one small thing and begin.</div>';
+            const open = tasks.filter(task => !task.done).length;
+            count.textContent = `${open} ${open === 1 ? 'task' : 'tasks'} open`;
+        }
+
+        function escapeHtml(value) { return value.replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' }[character])); }
+
+        function completeTaskByNumber(number) {
+            const openTasks = tasks.filter(entry => !entry.done);
+            const task = openTasks[number - 1];
+            if (!task) {
+                status.textContent = `There is no open task numbered ${number}.`;
+                return;
+            }
+            task.done = true;
+            save();
+            render();
+            status.textContent = `Completed: ${task.text}`;
+        }
+
+        function completeFirstOpenTask() { completeTaskByNumber(1); }
+
+        function completeTaskByName(name) {
+            const normalizedName = name.trim().toLowerCase();
+            const task = tasks.find(entry => !entry.done && entry.text.trim().toLowerCase() === normalizedName);
+            if (!task) {
+                status.textContent = `I could not find an open task named "${name.trim()}".`;
+                return;
+            }
+            task.done = true;
+            save();
+            render();
+            status.textContent = `Completed: ${task.text}`;
+        }
+
+        function addTask(text) {
+            const taskText = text.trim();
+            if (!taskText) return;
+            tasks.unshift({ id: Date.now(), text: taskText, done: false });
+            save();
+            render();
+            input.value = '';
+            status.textContent = `Added: ${taskText}`;
+        }
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            addTask(input.value);
+            input.focus();
+        });
+
+        list.addEventListener('click', event => {
+            const item = event.target.closest('.task');
+            if (!item) return;
+            const task = tasks.find(entry => entry.id === Number(item.dataset.id));
+            if (event.target.classList.contains('task-check')) task.done = event.target.checked;
+            if (event.target.classList.contains('delete-btn')) tasks = tasks.filter(entry => entry.id !== task.id);
+            save(); render();
+        });
+
+        document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
+            filter = button.dataset.filter;
+            document.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
+            render();
+        }));
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+            speakButton.addEventListener('click', () => { recognition.start(); });
+            recognition.onstart = () => { speakButton.classList.add('listening'); status.textContent = 'Listening... say your task.'; };
+            recognition.onresult = event => {
+                const spokenText = event.results[0][0].transcript.trim();
+                const command = spokenText.toLowerCase().replace(/[.,!?]/g, '');
+                const numberWords = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+                const doneCommand = command.match(/^done\s*(?:list\s*)?(?:no\s*|number\s*)?(\d+|one|two|three|four|five)$/);
+                if (doneCommand) {
+                    completeTaskByNumber(Number(doneCommand[1]) || numberWords[doneCommand[1]]);
+                    return;
+                }
+                const addCommand = command.match(/^add\s+(.+)$/);
+                if (addCommand) {
+                    addTask(addCommand[1]);
+                    return;
+                }
+                const namedCommand = command.match(/^done\s+(?:with\s+)?(?:list\s+)?(.+)$/);
+                if (namedCommand) {
+                    completeTaskByName(namedCommand[1]);
+                    return;
+                }
+                input.value = spokenText;
+                status.textContent = 'Got it. Add the task when you are ready.';
+                input.focus();
+            };
+            recognition.onerror = () => { status.textContent = 'I could not hear that. Try again or type it instead.'; };
+            recognition.onend = () => { speakButton.classList.remove('listening'); };
+        } else {
+            speakButton.disabled = true;
+            speakButton.title = 'Speech input is not supported in this browser';
+            status.textContent = 'Voice input is unavailable in this browser; typing still works.';
+        }
+
+        render();
+    </script>
+</body>
+
+</html>

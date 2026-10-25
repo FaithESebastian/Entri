@@ -1,0 +1,10 @@
+
+PS D:\Entri\Entry_Students_Assignments> git status
+PS D:\Entri\Entry_Students_Assignments> git add .\faithesebastian\Module-End-Assignment-1
+PS D:\Entri\Entry_Students_Assignments> git commit -m "Add Module End Assignment 1 - ShopNest Static Website"
+PS D:\Entri\Entry_Students_Assignments> git push origin main
+
+
+PS D:\Entri\program\faithesebastian\Entri> git add Assignment-2
+PS D:\Entri\program\faithesebastian\Entri> git status
+ git commit -m "Add Assignment-2 price discount calculator"
