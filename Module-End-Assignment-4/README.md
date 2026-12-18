@@ -129,14 +129,20 @@ deploying the backend, set it to the live API base URL ending in `/api`.
 
 ## Render deployment
 
-The repository includes a Render Blueprint at `render.yaml`. To configure a
-service manually from the current `Fazifazz/Students_Assignments` repository,
-create a Render Web Service and use:
+The project is in the `Module-End-Assignment-4` subdirectory of the
+`FaithESebastian/Entri` repository. When creating a Render Blueprint, set its
+Blueprint file path to `Module-End-Assignment-4/render.yaml`. To configure the
+API service manually, create a Render Web Service and use:
 
-- **Root Directory:** `faithesebastian/Module-End-Assignment-4/backend`
+- **Root Directory:** `Module-End-Assignment-4/backend`
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
 - **Health Check Path:** `/api/health`
+
+The root directory must contain the backend `package.json`; do not set it to
+the frontend `src` directory. If Render reports that it cannot find
+`package.json`, check the service's **Root Directory** and ensure it is
+`Module-End-Assignment-4/backend`.
 
 Set these environment variables privately in Render:
 
