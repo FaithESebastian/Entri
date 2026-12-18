@@ -1,9 +1,9 @@
 
 // Product variables
 let ProductName = "Laptop";
-let basePrice = "70000";
-let discountPercent = "10";
-let taxRate = "9";
+let basePrice = 278;
+let discountPercent = 10;
+let taxRate = 9;
 let stockStatus = "in_stock";
 
 
