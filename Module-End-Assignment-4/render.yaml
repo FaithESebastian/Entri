@@ -2,7 +2,7 @@ services:
   - type: web
     name: shopnest-api
     runtime: node
-    rootDir: faithesebastian/Module-End-Assignment-4/backend
+    rootDir: Module-End-Assignment-4/backend
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health

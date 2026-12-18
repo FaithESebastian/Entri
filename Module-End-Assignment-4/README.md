@@ -149,12 +149,10 @@ private `MONGODB_URI` environment variable.
 ### Netlify frontend
 
 Create a Netlify site from this repository and set its base directory to
-`faithesebastian/Module-End-Assignment-4/frontend` (or `frontend/` if the
-assignment folder is the repository root). `frontend/netlify.toml` configures
-the build command (`npm run build`), publish directory (`dist`), and SPA route
-fallback. It currently sets `VITE_API_BASE_URL` to
-`https://cart-294e.onrender.com/api`; change that value if the Render service
-URL changes.
+`Module-End-Assignment-4/frontend`. `frontend/netlify.toml` configures the build
+command (`npm run build`), publish directory (`dist`), and SPA route fallback.
+In Netlify's environment variables, set `VITE_API_BASE_URL` to the live Render
+API URL ending in `/api`, then redeploy the frontend.
 
 In Render, set `CORS_ORIGINS` to the exact deployed Netlify site origin (for
 example, `https://your-shop.netlify.app`) so browser requests are allowed.
@@ -170,9 +168,9 @@ frontend variables or commit it to the repository.
 ### Render backend
 
 The repository includes a Render Blueprint at `render.yaml`. Create a Render
-Web Service from the current `Fazifazz/Students_Assignments` repository, using:
+Web Service from the `FaithESebastian/Entri` repository, using:
 
-- **Root Directory:** `faithesebastian/Module-End-Assignment-4/backend`
+- **Root Directory:** `Module-End-Assignment-4/backend`
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
 - **Health Check Path:** `/api/health`
