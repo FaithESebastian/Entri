@@ -1,15 +1,6 @@
 services:
   - type: web
-    name: shopnest-api
-    runtime: node
-    rootDir: Module-End-Assignment-4/backend
-    buildCommand: npm install
-    startCommand: npm start
-    healthCheckPath: /api/health
-    envVars:
-      - key: MONGODB_URI
-        sync: false
-      - key: JWT_SECRET
-        generateValue: true
-      - key: CORS_ORIGINS
-        sync: false
+    name: module-end-assignment-4
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
