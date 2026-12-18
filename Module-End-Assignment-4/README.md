@@ -152,10 +152,12 @@ Create a Netlify site from this repository and set its base directory to
 `faithesebastian/Module-End-Assignment-4/frontend` (or `frontend/` if the
 assignment folder is the repository root). `frontend/netlify.toml` configures
 the build command (`npm run build`), publish directory (`dist`), and SPA route
-fallback. Set this Netlify environment variable before building:
+fallback. It currently sets `VITE_API_BASE_URL` to
+`https://cart-294e.onrender.com/api`; change that value if the Render service
+URL changes.
 
-- `VITE_API_BASE_URL`: the Render service URL ending in `/api`, for example
-  `https://your-api.onrender.com/api`
+In Render, set `CORS_ORIGINS` to the exact deployed Netlify site origin (for
+example, `https://your-shop.netlify.app`) so browser requests are allowed.
 
 ### MongoDB Atlas
 

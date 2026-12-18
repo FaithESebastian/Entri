@@ -23,6 +23,13 @@ app.use(
   }),
 );
 app.use(express.json());
+app.get("/", (_request, response) => {
+  response.json({
+    name: "ShopNest API",
+    status: "ok",
+    health: "/api/health",
+  });
+});
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok" });
 });
