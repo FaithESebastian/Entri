@@ -6,6 +6,11 @@ export async function connectToDatabase() {
     throw new Error("MONGODB_URI is required in backend/.env.");
   }
 
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+  const options = { serverSelectionTimeoutMS: 5000 };
+  if (uri.startsWith("mongodb+srv://")) {
+    options.authSource = "admin";
+  }
+
+  await mongoose.connect(uri, options);
   console.log(`Connected to MongoDB database "${mongoose.connection.name}".`);
 }
