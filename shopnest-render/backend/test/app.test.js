@@ -56,3 +56,35 @@ test("root lists the available API endpoints", async () => {
     });
   }
 });
+
+test("CORS allows local Vite and the deployed Netlify origin only", async () => {
+  const server = app.listen(0);
+  await once(server, "listening");
+  const address = server.address();
+
+  try {
+    for (const origin of [
+      "http://localhost:5173",
+      "https://shopnestcart.netlify.app",
+    ]) {
+      const response = await fetch(`http://127.0.0.1:${address.port}/`, {
+        headers: { Origin: origin },
+      });
+
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("access-control-allow-origin"), origin);
+    }
+
+    const disallowedResponse = await fetch(
+      `http://127.0.0.1:${address.port}/`,
+      { headers: { Origin: "https://other-site.netlify.app" } },
+    );
+
+    assert.equal(disallowedResponse.status, 403);
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve, reject) => {
+      server.close((error) => (error ? reject(error) : resolve()));
+    });
+  }
+});
