@@ -4,7 +4,7 @@ const apiBaseUrl = (
   import.meta.env.DEV
     ? "/api"
     : import.meta.env.VITE_API_BASE_URL ||
-      "https://shopnest-backend.onrender.com/api"
+      "https://shopnest-backend-yb7l.onrender.com/api"
 ).replace(/\/$/, "");
 
 export function normalizeProducts(payload) {
