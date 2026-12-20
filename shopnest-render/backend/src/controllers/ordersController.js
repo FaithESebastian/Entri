@@ -106,6 +106,44 @@ export async function getMyOrders(request, response, next) {
   }
 }
 
+export async function getOrders(request, response, next) {
+  try {
+    const orders = await Order.find()
+      .populate("userId", "email role")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    response.json({ orders });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getOrderById(request, response, next) {
+  try {
+    const { id } = request.params;
+    if (!mongoose.isValidObjectId(id)) {
+      throw apiError(400, "Invalid order ID.");
+    }
+
+    const filter = { _id: id };
+    if (request.user.role !== "admin") {
+      filter.userId = request.user.id;
+    }
+
+    const order = await Order.findOne(filter)
+      .populate("userId", "email role")
+      .lean();
+    if (!order) {
+      throw apiError(404, "Order not found.");
+    }
+
+    response.json({ order });
+  } catch (error) {
+    next(error);
+  }
+}
+
 export async function updateOrderStatus(request, response, next) {
   try {
     const { id } = request.params;

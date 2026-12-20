@@ -49,6 +49,10 @@ function publicUser(user) {
   };
 }
 
+export function getCurrentUser(request, response) {
+  response.json({ user: request.user });
+}
+
 export async function register(request, response, next) {
   try {
     const { email, password } = readCredentials(request.body);

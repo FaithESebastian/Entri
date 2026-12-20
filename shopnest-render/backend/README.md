@@ -28,7 +28,8 @@ src/
    ```
 
 3. The API listens on port `5001` by default. Check
-   `http://localhost:5001/api/health` and fetch products from
+   `http://localhost:5001/` for the API overview, check
+   `http://localhost:5001/api/health`, and fetch products from
    `http://localhost:5001/api/products`.
 
 API errors use a consistent response shape:
@@ -77,6 +78,8 @@ Import `backend/postman/ShopNest.postman_collection.json` into Postman. Set
   client-supplied names, prices, and totals are not trusted.
 - `GET /api/orders/my` returns only the authenticated user's orders and
   populates each `userId` with the user's email and role.
+- `GET /api/orders/:id` returns an order to its owner or an admin.
+- `GET /api/orders` returns all orders and requires an admin JWT.
 - `PUT /api/orders/:id/status` updates an order to `pending`, `shipped`, or
   `delivered`; requires an admin JWT.
 
@@ -85,9 +88,11 @@ Import `backend/postman/ShopNest.postman_collection.json` into Postman. Set
 - `POST /api/auth/register` accepts `{ "email": "...", "password": "..." }`,
   hashes the password with bcrypt, and returns a one-hour JWT.
 - `POST /api/auth/login` verifies credentials with bcrypt and returns a JWT.
+- `GET /api/auth/me` returns the authenticated user's public profile.
 - Send the token as `Authorization: Bearer <token>` to create, update, or
-  delete products. The authentication middleware verifies the token and sets
-  `req.user` to the authenticated user's ID, email, and role.
+  delete products, read the current profile, or access orders. The
+  authentication middleware verifies the token and sets `req.user` to the
+  authenticated user's ID, email, and role.
 - Product writes additionally require the `admin` role. New registrations
   always receive the `customer` role; the registration endpoint does not accept
   a role. To promote a trusted account, change its `role` to `admin` in the
